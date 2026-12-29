@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en" data-lang="en" data-title-en="Support &amp; FAQ — Saykeep" data-title-zh="技术支持与常见问题 — 言存 Saykeep">
+<html lang="en" data-lang="en" data-title-en="Support &amp; FAQ — Saykeep" data-title-zh="技术支持与常见问题 — Saykeep">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Saykeep (言存) Support &amp; FAQ — Offline model packs, speaker labels, quick capture, private iCloud sync, Restore Purchases, exports, and GitHub Issues.">
+  <meta name="description" content="Saykeep Support &amp; FAQ — Offline model packs, speaker labels, quick capture, private iCloud sync, Restore Purchases, exports, and GitHub Issues.">
   <meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://saykeep-app.github.io/support/">
@@ -413,7 +413,7 @@
           <rect x="23.3" y="12.5" width="2.6" height="7" rx="1.3" fill="var(--accent)"/>
         </svg>
         <span data-lang-block="en">Saykeep</span>
-        <span data-lang-block="zh">言存 Saykeep</span>
+        <span data-lang-block="zh">Saykeep</span>
       </a>
       <div class="header-controls">
         <nav class="site-nav" aria-label="Primary">
@@ -472,7 +472,7 @@
         <ul>
           <li>
             <span data-lang-block="en">Helpful details to include: <strong>iOS version</strong>, <strong>Saykeep version</strong> (from <em>Settings &rarr; Version</em>), <strong>iPhone model</strong>, and clear steps to reproduce.</span>
-            <span data-lang-block="zh">建议附带的信息：<strong>iOS 版本号</strong>、<strong>言存版本号</strong>（见<em>设置 &rarr; 版本</em>）、<strong>iPhone 机型</strong>与清晰的复现步骤。</span>
+            <span data-lang-block="zh">建议附带的信息：<strong>iOS 版本号</strong>、<strong>Saykeep 版本号</strong>（见<em>设置 &rarr; 版本</em>）、<strong>iPhone 机型</strong>与清晰的复现步骤。</span>
           </li>
         </ul>
       </div>
@@ -501,7 +501,7 @@
               <p>Every downloaded file is verified by exact byte size and SHA-256 checksum and marked <code>isExcludedFromBackup = true</code> so it never uses iCloud Backup storage. Tap <strong>Delete Model</strong> on any pack anytime to free space — your existing transcripts and speaker labels stay completely intact.</p>
             </div>
             <div data-lang-block="zh">
-              <p>言存安装包不内嵌任何大模型权重。打开<em>设置 &rarr; 离线模型与说话人</em>后，应用会根据你的 iPhone 内存自动推荐合适档位：</p>
+              <p>Saykeep 安装包不内嵌任何大模型权重。打开<em>设置 &rarr; 离线模型与说话人</em>后，应用会根据你的 iPhone 内存自动推荐合适档位：</p>
               <ul>
                 <li><strong>旗舰档（8 GB 及以上内存）：</strong><code>SpeakerKit CoreML</code>（<span class="tabular">11.2 MB</span>）、<code>Qwen3-ASR-1.7B</code>（4-bit，约 <span class="tabular">1.61 GB</span>）、<code>Qwen3-ForcedAligner-0.6B</code>（4-bit，约 <span class="tabular">976 MB</span>）与 <code>Qwen3-4B-Instruct-2507</code>（4-bit，约 <span class="tabular">2.28 GB</span>）。</li>
                 <li><strong>均衡档（6 GB 内存）：</strong><code>SpeakerKit CoreML</code>（<span class="tabular">11.2 MB</span>）、<code>Qwen3-ASR-0.6B</code>（8-bit，约 <span class="tabular">1.01 GB</span>）、<code>Qwen3-ForcedAligner-0.6B</code>（4-bit，约 <span class="tabular">976 MB</span>）与 <code>Qwen3-1.7B</code>（4-bit，约 <span class="tabular">984 MB</span>）。</li>
@@ -545,7 +545,7 @@
             </div>
             <div data-lang-block="zh">
               <ul>
-                <li><strong>锁屏与控制中心：</strong>在锁屏或控制中心编辑界面中添加言存的「切换言存录音」快捷控件。</li>
+                <li><strong>锁屏与控制中心：</strong>在锁屏或控制中心编辑界面中添加 Saykeep 的「切换 Saykeep 录音」快捷控件。</li>
                 <li><strong>操作按钮与快捷指令：</strong>在 iPhone 设置中将「开始语音速记」动作绑定至操作按钮（Action Button），或在「快捷指令」App 中调用。</li>
                 <li><strong>灵动岛与实时活动：</strong>录音期间可直接在灵动岛和锁屏卡片查看计时与波形，并一键暂停、继续或停止保存。</li>
               </ul>
@@ -565,8 +565,8 @@
               <p>To save iCloud storage, open <em>Settings &rarr; Private iCloud Sync</em> and turn off <strong>Sync Original Audio (M4A)</strong> so only transcripts, speaker labels, and summaries sync. You can also tap <strong>Remove Synced Audio from iCloud</strong> — your local recordings remain safe on device. Restart Saykeep after changing the main sync toggle to apply it.</p>
             </div>
             <div data-lang-block="zh">
-              <p>开启后，言存仅向你个人的私有 iCloud 数据库（<code>privateCloudDatabase</code>）同步笔记，开发者与任何第三方均无法读取。</p>
-              <p>如需节省 iCloud 空间，可在<em>设置 &rarr; 个人私有 iCloud 同步</em>中关闭<strong>同步原始音频（M4A）</strong>，仅同步文字、说话人标签与摘要；也可点击<strong>从 iCloud 移除已同步音频</strong>（本机原声文件不受影响）。切换主同步开关后重启一次言存即可生效。</p>
+              <p>开启后，Saykeep 仅向你个人的私有 iCloud 数据库（<code>privateCloudDatabase</code>）同步笔记，开发者与任何第三方均无法读取。</p>
+              <p>如需节省 iCloud 空间，可在<em>设置 &rarr; 个人私有 iCloud 同步</em>中关闭<strong>同步原始音频（M4A）</strong>，仅同步文字、说话人标签与摘要；也可点击<strong>从 iCloud 移除已同步音频</strong>（本机原声文件不受影响）。切换主同步开关后重启一次 Saykeep 即可生效。</p>
             </div>
           </div>
         </details>
@@ -622,7 +622,7 @@
     <div>
       <strong style="color: var(--ink-primary);">
         <span data-lang-block="en">Saykeep</span>
-        <span data-lang-block="zh">言存 Saykeep</span>
+        <span data-lang-block="zh">Saykeep</span>
       </strong>
       <div style="margin-top: 4px;">
         <span data-lang-block="en">This website uses zero cookies, zero browser storage, zero external fonts, and zero analytics.</span>

@@ -1,6 +1,6 @@
-# Saykeep · 言存
+# Saykeep
 
-Official Privacy Policy and Support pages for Saykeep (言存).
+Official Privacy Policy and Support pages for Saykeep.
 
 - Home: https://saykeep-app.github.io/
 - Privacy Policy: https://saykeep-app.github.io/privacy/
