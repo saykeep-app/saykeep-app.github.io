@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-title-en="Saykeep — Offline Voice Notes for iPhone" data-title-zh="言存 Saykeep — iPhone 纯本机离线语音速记">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Saykeep (言存) — 100% on-device offline voice notes, speaker diarization, and structured summaries for iPhone. Zero cloud uploads, zero tracking.">
+  <meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://saykeep-app.github.io/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FAF9F6' stroke='%23E2DFD7' stroke-width='2'/%3E%3Crect x='14' y='24' width='5' height='16' rx='2.5' fill='%232B46A8'/%3E%3Crect x='22' y='17' width='5' height='30' rx='2.5' fill='%232B46A8'/%3E%3Crect x='30' y='12' width='5' height='40' rx='2.5' fill='%23B42318'/%3E%3Crect x='38' y='19' width='5' height='26' rx='2.5' fill='%232B46A8'/%3E%3Crect x='46' y='25' width='5' height='14' rx='2.5' fill='%232B46A8'/%3E%3C/svg%3E">
+  <title>Saykeep — Offline Voice Notes for iPhone</title>
+  <script>
+    (function () {
+      var p = new URLSearchParams(window.location.search).get("lang");
+      var nav = (navigator.language || (navigator.languages && navigator.languages[0]) || "en").toLowerCase();
+      var lang = (p === "zh" || p === "en") ? p : (nav.indexOf("zh") === 0 ? "zh" : "en");
+      var root = document.documentElement;
+      root.dataset.lang = lang;
+      root.lang = lang === "zh" ? "zh-Hans" : "en";
+    })();
+  </script>
+  <style>
+    :root {
+      --bg-canvas: #FAF9F6;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F1EFEA;
+      --bg-header: rgba(250, 249, 246, 0.86);
+      --ink-primary: #151821;
+      --ink-secondary: #4C5364;
+      --accent: #2B46A8;
+      --accent-hover: #213786;
+      --on-accent: #FFFFFF;
+      --crimson: #B42318;
+      --rule: #E2DFD7;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --max-w: 960px;
+      --shadow-card: 0 1px 2px rgba(21, 24, 33, 0.04), 0 8px 24px rgba(21, 24, 33, 0.04);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-canvas: #111318;
+        --bg-surface: #1B1E26;
+        --bg-subtle: #252934;
+        --bg-header: rgba(17, 19, 24, 0.86);
+        --ink-primary: #F3F5FA;
+        --ink-secondary: #B3BAC9;
+        --accent: #7FA2FF;
+        --accent-hover: #9AB5FF;
+        --on-accent: #111318;
+        --crimson: #FF8585;
+        --rule: #323746;
+        --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.25), 0 12px 32px rgba(0, 0, 0, 0.2);
+      }
+    }
+
+    html[data-lang="en"] [data-lang-block="zh"] { display: none !important; }
+    html[data-lang="zh"] [data-lang-block="en"] { display: none !important; }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      font-family: var(--font-sans);
+      font-size: 16px;
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      overflow-wrap: break-word;
+      line-break: strict;
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
+    }
+
+    html[data-lang="zh"] body { line-height: 1.78; }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg-header);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .header-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink-primary);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      letter-spacing: -0.015em;
+      min-height: 44px;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+
+    .brand:hover { text-decoration: none; }
+
+    .brand svg {
+      width: 28px;
+      height: 28px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 0 12px;
+      min-height: 44px;
+      border-radius: 10px;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      text-decoration: none;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .nav-link:hover {
+      color: var(--ink-primary);
+      background: var(--bg-subtle);
+      text-decoration: none;
+    }
+
+    .nav-link[aria-current="page"] {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-subtle);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-pill);
+      padding: 3px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      padding: 0 12px;
+      min-height: 36px;
+      min-width: 44px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+    }
+
+    main {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 64px 24px 80px;
+    }
+
+    .hero {
+      padding: 16px 0 56px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .hero-emblem {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: var(--bg-surface);
+      border: 1px solid var(--rule);
+      box-shadow: var(--shadow-card);
+      display: grid;
+      place-items: center;
+      margin-bottom: 28px;
+    }
+
+    .hero-emblem svg { width: 38px; height: 38px; display: block; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      margin-bottom: 20px;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--crimson);
+      flex-shrink: 0;
+    }
+
+    h1 {
+      margin: 0 0 20px;
+      font-size: clamp(2.15rem, 5vw, 3.25rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      font-weight: 750;
+      max-width: 18ch;
+    }
+
+    html[data-lang="zh"] h1 {
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      max-width: 20em;
+    }
+
+    .hero-lead {
+      margin: 0 0 32px;
+      font-size: clamp(1.0625rem, 2.2vw, 1.25rem);
+      line-height: 1.6;
+      color: var(--ink-secondary);
+      max-width: 58ch;
+    }
+
+    html[data-lang="zh"] .hero-lead { line-height: 1.75; }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 22px;
+      border-radius: var(--radius-md);
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+
+    .btn:hover { text-decoration: none; }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--on-accent);
+    }
+
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      border: 1px solid var(--rule);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-subtle);
+      border-color: var(--ink-secondary);
+    }
+
+    .btn-quiet {
+      color: var(--accent);
+      background: transparent;
+      padding: 0 12px;
+    }
+
+    .btn-quiet:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .section {
+      padding: 56px 0 0;
+    }
+
+    .section-title {
+      margin: 0 0 8px;
+      font-size: 1.5rem;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+    }
+
+    .section-sub {
+      margin: 0 0 28px;
+      color: var(--ink-secondary);
+      max-width: 60ch;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-kicker {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+      margin: 0 0 8px;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 1.1875rem;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      font-weight: 700;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--ink-secondary);
+      font-size: 0.98rem;
+      line-height: 1.65;
+    }
+
+    html[data-lang="zh"] .card p { line-height: 1.75; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .link-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      color: var(--ink-primary);
+      text-decoration: none;
+      box-shadow: var(--shadow-card);
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+
+    .link-card:hover {
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+
+    .link-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.0625rem;
+      font-weight: 700;
+    }
+
+    .link-card p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+
+    .link-card-action {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .site-footer {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 28px 24px 48px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px 32px;
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+    }
+
+    .footer-links a {
+      color: var(--ink-secondary);
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+    }
+
+    .footer-links a:hover { color: var(--accent); }
+
+    @media (max-width: 780px) {
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 680px) {
+      .header-inner {
+        padding: 10px 16px;
+        flex-wrap: wrap;
+        gap: 8px 12px;
+      }
+      .header-controls {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .nav-link {
+        padding: 0 10px;
+        font-size: 0.875rem;
+      }
+      main { padding: 36px 16px 56px; }
+      .hero { padding: 8px 0 40px; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .cta-row { flex-direction: column; align-items: stretch; }
+      .btn { width: 100%; }
+      .site-footer { padding: 24px 16px 40px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./" data-internal-link>
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="30" height="30" rx="8" fill="var(--bg-surface)" stroke="var(--rule)" stroke-width="1.5"/>
+          <rect x="6.5" y="12" width="2.6" height="8" rx="1.3" fill="var(--accent)"/>
+          <rect x="10.7" y="8.5" width="2.6" height="15" rx="1.3" fill="var(--accent)"/>
+          <rect x="14.9" y="6" width="2.6" height="20" rx="1.3" fill="var(--crimson)"/>
+          <rect x="19.1" y="9.5" width="2.6" height="13" rx="1.3" fill="var(--accent)"/>
+          <rect x="23.3" y="12.5" width="2.6" height="7" rx="1.3" fill="var(--accent)"/>
+        </svg>
+        <span data-lang-block="en">Saykeep</span>
+        <span data-lang-block="zh">言存 Saykeep</span>
+      </a>
+      <div class="header-controls">
+        <nav class="site-nav" aria-label="Primary">
+          <a class="nav-link" href="./" aria-current="page" data-internal-link>
+            <span data-lang-block="en">Home</span>
+            <span data-lang-block="zh">首页</span>
+          </a>
+          <a class="nav-link" href="./privacy/" data-internal-link>
+            <span data-lang-block="en">Privacy</span>
+            <span data-lang-block="zh">隐私政策</span>
+          </a>
+          <a class="nav-link" href="./support/" data-internal-link>
+            <span data-lang-block="en">Support</span>
+            <span data-lang-block="zh">技术支持</span>
+          </a>
+        </nav>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="zh" aria-pressed="false">简体中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-emblem" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none">
+          <rect x="4" y="14" width="4" height="12" rx="2" fill="var(--accent)"/>
+          <rect x="11" y="9" width="4" height="22" rx="2" fill="var(--accent)"/>
+          <rect x="18" y="4" width="4" height="32" rx="2" fill="var(--crimson)"/>
+          <rect x="25" y="10" width="4" height="20" rx="2" fill="var(--accent)"/>
+          <rect x="32" y="15" width="4" height="10" rx="2" fill="var(--accent)"/>
+        </svg>
+      </div>
+
+      <div class="eyebrow">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        <span data-lang-block="en">iPhone · iOS 26+ · 100% On-Device</span>
+        <span data-lang-block="zh">iPhone · iOS 26+ · 100% 本机离线</span>
+      </div>
+
+      <h1>
+        <span data-lang-block="en">Voice notes that never leave your iPhone.</span>
+        <span data-lang-block="zh">只留在你 iPhone 里的<br>离线语音速记。</span>
+      </h1>
+
+      <p class="hero-lead">
+        <span data-lang-block="en">Saykeep records without a time limit, transcribes offline, identifies speakers, and structures key topics, decisions, and action items entirely on device — with zero cloud uploads and zero tracking.</span>
+        <span data-lang-block="zh">言存（Saykeep）支持不限时长本地录音、纯离线转写、说话人区分与结构化纪要（关键议题、已拍板结论、待讨论与待办清单），全程在本机运行，零云端上传、零追踪统计。</span>
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="./support/" data-internal-link>
+          <span data-lang-block="en">Support &amp; FAQ</span>
+          <span data-lang-block="zh">技术支持与常见问题</span>
+        </a>
+        <a class="btn btn-secondary" href="./privacy/" data-internal-link>
+          <span data-lang-block="en">Read Privacy Policy</span>
+          <span data-lang-block="zh">阅读隐私政策</span>
+        </a>
+        <a class="btn btn-quiet" href="https://github.com/saykeep-app/saykeep-app.github.io/issues" target="_blank" rel="noopener noreferrer">
+          <span data-lang-block="en">GitHub Issues ↗</span>
+          <span data-lang-block="zh">GitHub Issues 反馈 ↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">
+        <span data-lang-block="en">Private by architecture</span>
+        <span data-lang-block="zh">架构级隐私设计</span>
+      </h2>
+      <p class="section-sub">
+        <span data-lang-block="en">Built strictly with Apple system frameworks and optional open-weight models you choose to download. No accounts, no backend servers, no analytics SDKs.</span>
+        <span data-lang-block="zh">仅使用 Apple 系统原生框架与用户主动按需下载的开源离线模型。无需注册账号，无自建后端服务器，无任何统计或广告 SDK。</span>
+      </p>
+
+      <div class="grid-2">
+        <article class="card">
+          <p class="card-kicker">
+            <span data-lang-block="en">01 · Capture</span>
+            <span data-lang-block="zh">01 · 秒级捕获</span>
+          </p>
+          <h3>
+            <span data-lang-block="en">Unlimited offline recording</span>
+            <span data-lang-block="zh">不限时长本地录音</span>
+          </h3>
+          <p>
+            <span data-lang-block="en">No 60-second cutoff. Rolling 20-second recovery segments protect long recordings against interruptions. Start in one tap from the Lock Screen, Control Center, Dynamic Island, or Action Button.</span>
+            <span data-lang-block="zh">无 60 秒截断限制，每 20 秒增量落盘防止中断丢稿。支持从锁屏、控制中心、灵动岛与操作按钮快速起录、暂停与保存。</span>
+          </p>
+        </article>
+
+        <article class="card">
+          <p class="card-kicker">
+            <span data-lang-block="en">02 · Transcribe &amp; Diarize</span>
+            <span data-lang-block="zh">02 · 转写与说话人</span>
+          </p>
+          <h3>
+            <span data-lang-block="en">Local text &amp; speaker labels</span>
+            <span data-lang-block="zh">离线逐字稿与说话人区分</span>
+          </h3>
+          <p>
+            <span data-lang-block="en">Preview live with Apple built-in speech recognition, or download optional verified packs for SpeakerKit CoreML (11.2 MB), Qwen3-ASR, and word-level Qwen3-ForcedAligner tap-to-seek playback.</span>
+            <span data-lang-block="zh">开箱即用 Apple 端侧实时预览，也可按需下载经 SHA-256 校验的 SpeakerKit CoreML（11.2 MB）、Qwen3-ASR 与 Qwen3-ForcedAligner，点字即跳播并支持自定义说话人昵称。</span>
+          </p>
+        </article>
+
+        <article class="card">
+          <p class="card-kicker">
+            <span data-lang-block="en">03 · Structure</span>
+            <span data-lang-block="zh">03 · 结构化纪要</span>
+          </p>
+          <h3>
+            <span data-lang-block="en">Clear summaries on device</span>
+            <span data-lang-block="zh">端侧提炼结论与待办</span>
+          </h3>
+          <p>
+            <span data-lang-block="en">Generate titles, key topics, decisions, proposals, and checkable action items locally using optional Qwen3-4B / 1.7B, Apple Foundation Models, or deterministic NaturalLanguage fallback when AI is unavailable.</span>
+            <span data-lang-block="zh">通过可选的 Qwen3-4B / 1.7B、Apple 端侧智能模型或本地 NaturalLanguage 兜底引擎，在手机上离线生成标题、关键议题、已拍板结论、待讨论与可勾选待办。</span>
+          </p>
+        </article>
+
+        <article class="card">
+          <p class="card-kicker">
+            <span data-lang-block="en">04 · Sync &amp; Own</span>
+            <span data-lang-block="zh">04 · 私有同步与导出</span>
+          </p>
+          <h3>
+            <span data-lang-block="en">Data not collected</span>
+            <span data-lang-block="zh">零数据收集 · 私有云可选</span>
+          </h3>
+          <p>
+            <span data-lang-block="en">Optional sync uses exclusively your personal private iCloud database with a switch to exclude original M4A audio. Export anytime as Markdown, Plain Text, or M4A. One-time Lifetime Pro with no subscription.</span>
+            <span data-lang-block="zh">可选同步仅使用你的个人私有 iCloud 数据库，可随时关闭原声（M4A）同步仅保留文字摘要。支持导出 Markdown、纯文本与原始音频；一次性买断无订阅。</span>
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="grid-3">
+        <a class="link-card" href="./privacy/" data-internal-link>
+          <div>
+            <h3>
+              <span data-lang-block="en">Privacy Policy</span>
+              <span data-lang-block="zh">隐私政策</span>
+            </h3>
+            <p>
+              <span data-lang-block="en">Data Not Collected disclosure, private iCloud boundaries, model downloads, and open-source licenses.</span>
+              <span data-lang-block="zh">完整说明零数据收集承诺、私有 iCloud 边界、开源模型校验下载与许可致谢。</span>
+            </p>
+          </div>
+          <span class="link-card-action">
+            <span data-lang-block="en">View policy →</span>
+            <span data-lang-block="zh">查看隐私政策 →</span>
+          </span>
+        </a>
+
+        <a class="link-card" href="./support/" data-internal-link>
+          <div>
+            <h3>
+              <span data-lang-block="en">Support &amp; FAQ</span>
+              <span data-lang-block="zh">技术支持与 FAQ</span>
+            </h3>
+            <p>
+              <span data-lang-block="en">Model tiers, storage cleanup, speaker nicknames, quick capture, iCloud sync, restores, and exports.</span>
+              <span data-lang-block="zh">设备档位与空间清理、说话人昵称、快捷起录、私有同步、恢复购买与导出说明。</span>
+            </p>
+          </div>
+          <span class="link-card-action">
+            <span data-lang-block="en">Browse FAQ →</span>
+            <span data-lang-block="zh">浏览常见问题 →</span>
+          </span>
+        </a>
+
+        <a class="link-card" href="https://github.com/saykeep-app/saykeep-app.github.io/issues" target="_blank" rel="noopener noreferrer">
+          <div>
+            <h3>
+              <span data-lang-block="en">Public Issue Tracker</span>
+              <span data-lang-block="zh">公开反馈通道</span>
+            </h3>
+            <p>
+              <span data-lang-block="en">Report bugs or share feedback via GitHub Issues. Never attach private audio or transcripts.</span>
+              <span data-lang-block="zh">通过 GitHub Issues 提交故障或建议。请勿上传任何私人录音或转写内容。</span>
+            </p>
+          </div>
+          <span class="link-card-action">
+            <span data-lang-block="en">Open GitHub Issues ↗</span>
+            <span data-lang-block="zh">前往 GitHub Issues ↗</span>
+          </span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <strong style="color: var(--ink-primary);">
+        <span data-lang-block="en">Saykeep</span>
+        <span data-lang-block="zh">言存 Saykeep</span>
+      </strong>
+      <div style="margin-top: 4px;">
+        <span data-lang-block="en">This website uses zero cookies, zero browser storage, zero external fonts, and zero analytics.</span>
+        <span data-lang-block="zh">本网站不使用任何 Cookie、浏览器本地存储、外部字体或统计脚本。</span>
+      </div>
+    </div>
+    <div class="footer-links">
+      <a href="./privacy/" data-internal-link>
+        <span data-lang-block="en">Privacy</span>
+        <span data-lang-block="zh">隐私政策</span>
+      </a>
+      <a href="./support/" data-internal-link>
+        <span data-lang-block="en">Support</span>
+        <span data-lang-block="zh">技术支持</span>
+      </a>
+      <a href="https://github.com/saykeep-app/saykeep-app.github.io/issues" target="_blank" rel="noopener noreferrer">
+        GitHub Issues
+      </a>
+      <span class="tabular" style="display:inline-flex;align-items:center;min-height:36px;">© 2026 Saykeep</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      function applyLang(lang, updateURL) {
+        lang = (lang === "zh") ? "zh" : "en";
+        root.dataset.lang = lang;
+        root.lang = lang === "zh" ? "zh-Hans" : "en";
+        var title = lang === "zh" ? root.getAttribute("data-title-zh") : root.getAttribute("data-title-en");
+        if (title) { document.title = title; }
+        var buttons = document.querySelectorAll("[data-set-lang]");
+        for (var i = 0; i < buttons.length; i++) {
+          var active = buttons[i].getAttribute("data-set-lang") === lang;
+          buttons[i].setAttribute("aria-pressed", active ? "true" : "false");
+        }
+        var links = document.querySelectorAll("a[data-internal-link]");
+        for (var j = 0; j < links.length; j++) {
+          var raw = links[j].getAttribute("data-base-href") || links[j].getAttribute("href");
+          if (!links[j].getAttribute("data-base-href")) {
+            links[j].setAttribute("data-base-href", raw);
+          }
+          var parts = raw.split("#");
+          var base = parts[0].split("?")[0];
+          var hash = parts.length > 1 ? "#" + parts.slice(1).join("#") : "";
+          links[j].setAttribute("href", updateURL ? (base + "?lang=" + lang + hash) : (base + hash));
+        }
+        if (updateURL && window.history && window.history.replaceState) {
+          var next = window.location.pathname + "?lang=" + lang + window.location.hash;
+          window.history.replaceState(null, "", next);
+        }
+      }
+      var hasQueryLang = new URLSearchParams(window.location.search).get("lang");
+      var initial = root.dataset.lang || "en";
+      applyLang(initial, hasQueryLang === "zh" || hasQueryLang === "en");
+      var btns = document.querySelectorAll("[data-set-lang]");
+      for (var k = 0; k < btns.length; k++) {
+        btns[k].addEventListener("click", function () {
+          applyLang(this.getAttribute("data-set-lang"), true);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

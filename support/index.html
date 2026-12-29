@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-title-en="Support &amp; FAQ — Saykeep" data-title-zh="技术支持与常见问题 — 言存 Saykeep">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Saykeep (言存) Support &amp; FAQ — Offline model packs, speaker labels, quick capture, private iCloud sync, Restore Purchases, exports, and GitHub Issues.">
+  <meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://saykeep-app.github.io/support/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FAF9F6' stroke='%23E2DFD7' stroke-width='2'/%3E%3Crect x='14' y='24' width='5' height='16' rx='2.5' fill='%232B46A8'/%3E%3Crect x='22' y='17' width='5' height='30' rx='2.5' fill='%232B46A8'/%3E%3Crect x='30' y='12' width='5' height='40' rx='2.5' fill='%23B42318'/%3E%3Crect x='38' y='19' width='5' height='26' rx='2.5' fill='%232B46A8'/%3E%3Crect x='46' y='25' width='5' height='14' rx='2.5' fill='%232B46A8'/%3E%3C/svg%3E">
+  <title>Support &amp; FAQ — Saykeep</title>
+  <script>
+    (function () {
+      var p = new URLSearchParams(window.location.search).get("lang");
+      var nav = (navigator.language || (navigator.languages && navigator.languages[0]) || "en").toLowerCase();
+      var lang = (p === "zh" || p === "en") ? p : (nav.indexOf("zh") === 0 ? "zh" : "en");
+      var root = document.documentElement;
+      root.dataset.lang = lang;
+      root.lang = lang === "zh" ? "zh-Hans" : "en";
+    })();
+  </script>
+  <style>
+    :root {
+      --bg-canvas: #FAF9F6;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F1EFEA;
+      --bg-header: rgba(250, 249, 246, 0.86);
+      --ink-primary: #151821;
+      --ink-secondary: #4C5364;
+      --accent: #2B46A8;
+      --accent-hover: #213786;
+      --on-accent: #FFFFFF;
+      --crimson: #B42318;
+      --warn-bg: #FDF2F2;
+      --warn-border: #F2B8B5;
+      --warn-ink: #991B1B;
+      --rule: #E2DFD7;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --max-w: 960px;
+      --shadow-card: 0 1px 2px rgba(21, 24, 33, 0.04), 0 8px 24px rgba(21, 24, 33, 0.04);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-canvas: #111318;
+        --bg-surface: #1B1E26;
+        --bg-subtle: #252934;
+        --bg-header: rgba(17, 19, 24, 0.86);
+        --ink-primary: #F3F5FA;
+        --ink-secondary: #B3BAC9;
+        --accent: #7FA2FF;
+        --accent-hover: #9AB5FF;
+        --on-accent: #111318;
+        --crimson: #FF8585;
+        --warn-bg: #2D191B;
+        --warn-border: #6E2F35;
+        --warn-ink: #FCA5A5;
+        --rule: #323746;
+        --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.25), 0 12px 32px rgba(0, 0, 0, 0.2);
+      }
+    }
+
+    html[data-lang="en"] [data-lang-block="zh"] { display: none !important; }
+    html[data-lang="zh"] [data-lang-block="en"] { display: none !important; }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      font-family: var(--font-sans);
+      font-size: 16px;
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      overflow-wrap: break-word;
+      line-break: strict;
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
+    }
+
+    html[data-lang="zh"] body { line-height: 1.78; }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.875em;
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
+      padding: 2px 6px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    code.code-wrap {
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg-header);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .header-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink-primary);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      letter-spacing: -0.015em;
+      min-height: 44px;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+
+    .brand:hover { text-decoration: none; }
+    .brand svg { width: 28px; height: 28px; display: block; flex-shrink: 0; }
+
+    .header-controls { display: flex; align-items: center; gap: 16px; min-width: 0; }
+    .site-nav { display: flex; align-items: center; gap: 4px; }
+
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 0 12px;
+      min-height: 44px;
+      border-radius: 10px;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      text-decoration: none;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .nav-link:hover { color: var(--ink-primary); background: var(--bg-subtle); text-decoration: none; }
+    .nav-link[aria-current="page"] { color: var(--accent); font-weight: 600; }
+
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-subtle);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-pill);
+      padding: 3px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      padding: 0 12px;
+      min-height: 36px;
+      min-width: 44px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+    }
+
+    main {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 52px 24px 80px;
+    }
+
+    .hero {
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2rem, 4.5vw, 2.75rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      font-weight: 750;
+    }
+
+    .lead {
+      margin: 0 0 28px;
+      color: var(--ink-secondary);
+      font-size: 1.125rem;
+      max-width: 62ch;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 22px;
+      border-radius: var(--radius-md);
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+
+    .btn:hover { text-decoration: none; }
+    .btn-primary { background: var(--accent); color: var(--on-accent); }
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      border: 1px solid var(--rule);
+    }
+
+    .btn-secondary:hover { background: var(--bg-subtle); border-color: var(--ink-secondary); }
+
+    .warn-card {
+      margin-top: 28px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-ink);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+    }
+
+    .warn-card h2 {
+      margin: 0 0 8px;
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: var(--warn-ink);
+    }
+
+    .warn-card p {
+      margin: 0 0 10px;
+      font-size: 0.96rem;
+      line-height: 1.65;
+    }
+
+    .warn-card ul {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 0.94rem;
+    }
+
+    .warn-card li { margin-bottom: 4px; }
+
+    .faq-section {
+      padding-top: 44px;
+    }
+
+    .faq-section h2 {
+      margin: 0 0 20px;
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    details.faq-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    details.faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 20px 24px;
+      min-height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-weight: 650;
+      font-size: 1.0625rem;
+      line-height: 1.4;
+      color: var(--ink-primary);
+    }
+
+    details.faq-item summary::-webkit-details-marker { display: none; }
+
+    details.faq-item summary::after {
+      content: "+";
+      font-size: 1.35rem;
+      font-weight: 400;
+      color: var(--accent);
+      flex-shrink: 0;
+      line-height: 1;
+      transition: transform 160ms ease;
+    }
+
+    details.faq-item[open] summary::after {
+      content: "−";
+    }
+
+    details.faq-item summary:hover { background: var(--bg-subtle); }
+
+    .faq-body {
+      padding: 0 24px 22px;
+      color: var(--ink-secondary);
+      font-size: 0.98rem;
+      line-height: 1.7;
+      border-top: 1px solid var(--rule);
+      padding-top: 16px;
+    }
+
+    .faq-body p { margin: 0 0 12px; }
+    .faq-body p:last-child { margin-bottom: 0; }
+    .faq-body ul { margin: 0 0 12px; padding-left: 20px; }
+    .faq-body li { margin-bottom: 6px; }
+    .faq-body strong { color: var(--ink-primary); }
+
+    .site-footer {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 28px 24px 48px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px 32px;
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+    }
+
+    .footer-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+    .footer-links a { color: var(--ink-secondary); display: inline-flex; align-items: center; min-height: 36px; }
+    .footer-links a:hover { color: var(--accent); }
+
+    @media (max-width: 680px) {
+      .header-inner { padding: 10px 16px; flex-wrap: wrap; gap: 8px 12px; }
+      .header-controls { width: 100%; justify-content: space-between; gap: 8px; }
+      .nav-link { padding: 0 10px; font-size: 0.875rem; }
+      main { padding: 32px 16px 56px; }
+      .cta-row { flex-direction: column; align-items: stretch; }
+      .btn { width: 100%; white-space: normal; text-align: center; padding: 10px 16px; }
+      details.faq-item summary { padding: 16px 18px; }
+      .faq-body { padding: 14px 18px 18px; }
+      .warn-card { padding: 16px 18px; }
+      .site-footer { padding: 24px 16px 40px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../" data-internal-link>
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="30" height="30" rx="8" fill="var(--bg-surface)" stroke="var(--rule)" stroke-width="1.5"/>
+          <rect x="6.5" y="12" width="2.6" height="8" rx="1.3" fill="var(--accent)"/>
+          <rect x="10.7" y="8.5" width="2.6" height="15" rx="1.3" fill="var(--accent)"/>
+          <rect x="14.9" y="6" width="2.6" height="20" rx="1.3" fill="var(--crimson)"/>
+          <rect x="19.1" y="9.5" width="2.6" height="13" rx="1.3" fill="var(--accent)"/>
+          <rect x="23.3" y="12.5" width="2.6" height="7" rx="1.3" fill="var(--accent)"/>
+        </svg>
+        <span data-lang-block="en">Saykeep</span>
+        <span data-lang-block="zh">言存 Saykeep</span>
+      </a>
+      <div class="header-controls">
+        <nav class="site-nav" aria-label="Primary">
+          <a class="nav-link" href="../" data-internal-link>
+            <span data-lang-block="en">Home</span>
+            <span data-lang-block="zh">首页</span>
+          </a>
+          <a class="nav-link" href="../privacy/" data-internal-link>
+            <span data-lang-block="en">Privacy</span>
+            <span data-lang-block="zh">隐私政策</span>
+          </a>
+          <a class="nav-link" href="./" aria-current="page" data-internal-link>
+            <span data-lang-block="en">Support</span>
+            <span data-lang-block="zh">技术支持</span>
+          </a>
+        </nav>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="zh" aria-pressed="false">简体中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>
+        <span data-lang-block="en">Support &amp; FAQ</span>
+        <span data-lang-block="zh">技术支持与常见问题</span>
+      </h1>
+      <p class="lead">
+        <span data-lang-block="en">Need help with offline model packs, speaker labels, quick capture, private iCloud sync, or purchases? Browse the answers below or open a public issue on GitHub.</span>
+        <span data-lang-block="zh">如遇离线模型管理、说话人区分、快捷起录、私有 iCloud 同步或恢复购买问题，请先查看下方常见问题，或通过 GitHub Issues 提交反馈。</span>
+      </p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/saykeep-app/saykeep-app.github.io/issues/new" target="_blank" rel="noopener noreferrer">
+          <span data-lang-block="en">Open a Support Issue on GitHub ↗</span>
+          <span data-lang-block="zh">提交反馈（GitHub Issues）↗</span>
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/saykeep-app/saykeep-app.github.io/issues" target="_blank" rel="noopener noreferrer">
+          <span data-lang-block="en">Browse Existing Issues</span>
+          <span data-lang-block="zh">查看已有反馈</span>
+        </a>
+      </div>
+
+      <div class="warn-card" role="note">
+        <h2>
+          <span data-lang-block="en">Privacy Reminder Before Submitting an Issue</span>
+          <span data-lang-block="zh">提交反馈前的隐私提醒</span>
+        </h2>
+        <p>
+          <span data-lang-block="en"><strong>GitHub Issues are public.</strong> NEVER attach private voice recordings, confidential transcripts, Apple Account details, or personal contact information.</span>
+          <span data-lang-block="zh"><strong>GitHub Issues 为完全公开页面。</strong>请绝对不要上传任何私人录音、敏感逐字稿、Apple 账户信息或个人联系方式。</span>
+        </p>
+        <ul>
+          <li>
+            <span data-lang-block="en">Helpful details to include: <strong>iOS version</strong>, <strong>Saykeep version</strong> (from <em>Settings &rarr; Version</em>), <strong>iPhone model</strong>, and clear steps to reproduce.</span>
+            <span data-lang-block="zh">建议附带的信息：<strong>iOS 版本号</strong>、<strong>言存版本号</strong>（见<em>设置 &rarr; 版本</em>）、<strong>iPhone 机型</strong>与清晰的复现步骤。</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="faq-section">
+      <h2>
+        <span data-lang-block="en">Frequently Asked Questions</span>
+        <span data-lang-block="zh">常见问题</span>
+      </h2>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>
+            <span data-lang-block="en">How do on-demand offline models and storage tiers work?</span>
+            <span data-lang-block="zh">按需离线模型与设备档位怎么选？如何清理空间？</span>
+          </summary>
+          <div class="faq-body">
+            <div data-lang-block="en">
+              <p>Saykeep includes zero bundled AI weights so the app stays lightweight. In <em>Settings &rarr; Offline Models &amp; Speakers</em>, your iPhone automatically recommends the best tier based on device memory:</p>
+              <ul>
+                <li><strong>Flagship Tier (8 GB+ RAM):</strong> <code>SpeakerKit CoreML</code> (<span class="tabular">11.2 MB</span>), <code>Qwen3-ASR-1.7B</code> (4-bit, ~<span class="tabular">1.61 GB</span>), <code>Qwen3-ForcedAligner-0.6B</code> (4-bit, ~<span class="tabular">976 MB</span>), and <code>Qwen3-4B-Instruct-2507</code> (4-bit, ~<span class="tabular">2.28 GB</span>).</li>
+                <li><strong>Balanced Tier (6 GB RAM):</strong> <code>SpeakerKit CoreML</code> (<span class="tabular">11.2 MB</span>), <code>Qwen3-ASR-0.6B</code> (8-bit, ~<span class="tabular">1.01 GB</span>), <code>Qwen3-ForcedAligner-0.6B</code> (4-bit, ~<span class="tabular">976 MB</span>), and <code>Qwen3-1.7B</code> (4-bit, ~<span class="tabular">984 MB</span>).</li>
+                <li><strong>Apple Built-In Fallback (zero downloads):</strong> Works out of the box with Apple&rsquo;s built-in on-device speech recognition and local summaries without downloading any extra model packs.</li>
+              </ul>
+              <p>Every downloaded file is verified by exact byte size and SHA-256 checksum and marked <code>isExcludedFromBackup = true</code> so it never uses iCloud Backup storage. Tap <strong>Delete Model</strong> on any pack anytime to free space — your existing transcripts and speaker labels stay completely intact.</p>
+            </div>
+            <div data-lang-block="zh">
+              <p>言存安装包不内嵌任何大模型权重。打开<em>设置 &rarr; 离线模型与说话人</em>后，应用会根据你的 iPhone 内存自动推荐合适档位：</p>
+              <ul>
+                <li><strong>旗舰档（8 GB 及以上内存）：</strong><code>SpeakerKit CoreML</code>（<span class="tabular">11.2 MB</span>）、<code>Qwen3-ASR-1.7B</code>（4-bit，约 <span class="tabular">1.61 GB</span>）、<code>Qwen3-ForcedAligner-0.6B</code>（4-bit，约 <span class="tabular">976 MB</span>）与 <code>Qwen3-4B-Instruct-2507</code>（4-bit，约 <span class="tabular">2.28 GB</span>）。</li>
+                <li><strong>均衡档（6 GB 内存）：</strong><code>SpeakerKit CoreML</code>（<span class="tabular">11.2 MB</span>）、<code>Qwen3-ASR-0.6B</code>（8-bit，约 <span class="tabular">1.01 GB</span>）、<code>Qwen3-ForcedAligner-0.6B</code>（4-bit，约 <span class="tabular">976 MB</span>）与 <code>Qwen3-1.7B</code>（4-bit，约 <span class="tabular">984 MB</span>）。</li>
+                <li><strong>Apple 内置零下载兜底：</strong>不下载任何额外模型包也可直接使用系统端侧语音识别与本地摘要整理。</li>
+              </ul>
+              <p>每个模型文件均经过字节数与 SHA-256 校验，并设置 <code>isExcludedFromBackup = true</code>，不会占用你的 iCloud 备份空间。点击任意模型包的<strong>删除模型</strong>即可立即释放存储，已有逐字稿与说话人标签完好无损，随时可重新下载。</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span data-lang-block="en">How do speaker diarization and custom nicknames work?</span>
+            <span data-lang-block="zh">如何启用说话人区分并修改自定义昵称？</span>
+          </summary>
+          <div class="faq-body">
+            <div data-lang-block="en">
+              <p>Download <strong>SpeakerKit CoreML</strong> (<span class="tabular">11.2 MB</span>) from <em>Settings &rarr; Offline Models &amp; Speakers</em>. Open any voice note with audio and tap <strong>Identify Speakers</strong> to separate voices locally on your iPhone.</p>
+              <p>Tap any speaker badge pill in the transcript to assign a custom nickname (or reset it to the default label). Updated names automatically appear throughout the note and in exported Markdown and Plain Text files.</p>
+            </div>
+            <div data-lang-block="zh">
+              <p>在<em>设置 &rarr; 离线模型与说话人</em>下载 <strong>SpeakerKit CoreML</strong>（<span class="tabular">11.2 MB</span>）后，打开任意含原声的笔记并点击<strong>识别说话人</strong>，即可在本机离线完成多说话人分段。</p>
+              <p>点击逐字稿中的任意说话人标签即可输入自定义昵称（或一键恢复默认编号）。修改后的昵称会同步显示在笔记详情及导出的 Markdown / 纯文本中。</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span data-lang-block="en">How do I record from the Lock Screen, Control Center, or Action Button?</span>
+            <span data-lang-block="zh">如何通过锁屏、控制中心与操作按钮快捷起录？</span>
+          </summary>
+          <div class="faq-body">
+            <div data-lang-block="en">
+              <ul>
+                <li><strong>Lock Screen &amp; Control Center:</strong> Edit your Lock Screen or Control Center controls and add Saykeep&rsquo;s <em>Toggle Saykeep Recording</em> control widget.</li>
+                <li><strong>Action Button &amp; Shortcuts:</strong> Assign the <em>Start Voice Note</em> shortcut action to your iPhone Action Button or run it from the Shortcuts app.</li>
+                <li><strong>Dynamic Island &amp; Live Activity:</strong> View elapsed recording time and waveform, and tap Pause, Resume, or Stop without reopening the app.</li>
+              </ul>
+              <p>Note: iOS may require unlocking the device the first time microphone permission is granted or under certain system security policies.</p>
+            </div>
+            <div data-lang-block="zh">
+              <ul>
+                <li><strong>锁屏与控制中心：</strong>在锁屏或控制中心编辑界面中添加言存的「切换言存录音」快捷控件。</li>
+                <li><strong>操作按钮与快捷指令：</strong>在 iPhone 设置中将「开始语音速记」动作绑定至操作按钮（Action Button），或在「快捷指令」App 中调用。</li>
+                <li><strong>灵动岛与实时活动：</strong>录音期间可直接在灵动岛和锁屏卡片查看计时与波形，并一键暂停、继续或停止保存。</li>
+              </ul>
+              <p>提示：首次授予麦克风权限或受 iOS 锁屏安全策略限制时，系统可能会提示先解锁设备。</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span data-lang-block="en">How does private iCloud sync work, and how do I stop syncing audio?</span>
+            <span data-lang-block="zh">个人私有 iCloud 同步怎么工作？能否关闭原声同步？</span>
+          </summary>
+          <div class="faq-body">
+            <div data-lang-block="en">
+              <p>When enabled, Saykeep syncs exclusively to your personal private iCloud database (<code>privateCloudDatabase</code>). Neither the developer nor any third party can read your synced notes.</p>
+              <p>To save iCloud storage, open <em>Settings &rarr; Private iCloud Sync</em> and turn off <strong>Sync Original Audio (M4A)</strong> so only transcripts, speaker labels, and summaries sync. You can also tap <strong>Remove Synced Audio from iCloud</strong> — your local recordings remain safe on device. Restart Saykeep after changing the main sync toggle to apply it.</p>
+            </div>
+            <div data-lang-block="zh">
+              <p>开启后，言存仅向你个人的私有 iCloud 数据库（<code>privateCloudDatabase</code>）同步笔记，开发者与任何第三方均无法读取。</p>
+              <p>如需节省 iCloud 空间，可在<em>设置 &rarr; 个人私有 iCloud 同步</em>中关闭<strong>同步原始音频（M4A）</strong>，仅同步文字、说话人标签与摘要；也可点击<strong>从 iCloud 移除已同步音频</strong>（本机原声文件不受影响）。切换主同步开关后重启一次言存即可生效。</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span data-lang-block="en">How do I restore purchases or share Pro with my family?</span>
+            <span data-lang-block="zh">如何恢复购买（Restore Purchases）？支持家庭共享吗？</span>
+          </summary>
+          <div class="faq-body">
+            <div data-lang-block="en">
+              <p>Open <em>Settings &rarr; Saykeep Pro</em> and tap <strong>Restore Purchases</strong> (runs Apple&rsquo;s <code>AppStore.sync()</code>) while signed into the same Apple Account used for the purchase.</p>
+              <p><strong>Saykeep Pro Lifetime</strong> is a one-time non-consumable purchase (no subscriptions) and supports Apple <strong>Family Sharing</strong> when Purchase Sharing is enabled in your Family Sharing settings. Optional Tip Jar items are voluntary appreciation and do not unlock any features.</p>
+            </div>
+            <div data-lang-block="zh">
+              <p>登录原购买所用的 Apple 账户后，前往<em>设置 &rarr; Saykeep Pro</em> 点击<strong>恢复购买</strong>（调用 Apple 原生 <code>AppStore.sync()</code>）即可同步授权。</p>
+              <p><strong>Saykeep Pro 终身买断</strong>为一次性非消耗型购买（无订阅），支持 Apple <strong>家庭共享</strong>（需在系统家庭共享设置中开启购买项目共享）。设置页的可选赞赏（Tip Jar）纯属自愿支持，不解锁任何额外功能。</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span data-lang-block="en">Which export formats and free-tier limits apply?</span>
+            <span data-lang-block="zh">支持哪些导出格式？免费版有哪些额度？</span>
+          </summary>
+          <div class="faq-body">
+            <div data-lang-block="en">
+              <p>From any note, you can export:</p>
+              <ul>
+                <li><strong>Markdown:</strong> Title, metadata, structured summary, checkable action items, and timestamped transcript with speaker names.</li>
+                <li><strong>Plain Text:</strong> Title and timestamped transcript with speaker names.</li>
+                <li><strong>Original Audio (M4A):</strong> Your unmodified local recording file.</li>
+              </ul>
+              <p>Recording duration is <strong>always unlimited</strong> for everyone. Free users can keep up to <span class="tabular">10</span> active notes (deleting old notes frees slots), permanently read, play, and export Plain Text &amp; M4A, and receive <span class="tabular">5</span> free on-device AI summary trials and <span class="tabular">5</span> full Markdown export trials.</p>
+            </div>
+            <div data-lang-block="zh">
+              <p>在任意笔记详情页均可导出以下格式：</p>
+              <ul>
+                <li><strong>Markdown：</strong>含标题、元数据、结构化摘要、可勾选待办清单及带时间戳与说话人昵称的完整逐字稿。</li>
+                <li><strong>纯文本（Plain Text）：</strong>标题及带时间戳与说话人昵称的逐字稿。</li>
+                <li><strong>原始音频（M4A）：</strong>未改动过的本机原始录音文件。</li>
+              </ul>
+              <p>单次录音时长对所有用户<strong>永久不限</strong>。免费版支持保留最多 <span class="tabular">10</span> 条活跃笔记（删除旧笔记即可腾出槽位），已有笔记永久可浏览、播放并导出纯文本与 M4A；同时赠送 <span class="tabular">5</span> 次端侧 AI 摘要试用与 <span class="tabular">5</span> 次完整 Markdown 导出体验。</p>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <strong style="color: var(--ink-primary);">
+        <span data-lang-block="en">Saykeep</span>
+        <span data-lang-block="zh">言存 Saykeep</span>
+      </strong>
+      <div style="margin-top: 4px;">
+        <span data-lang-block="en">This website uses zero cookies, zero browser storage, zero external fonts, and zero analytics.</span>
+        <span data-lang-block="zh">本网站不使用任何 Cookie、浏览器本地存储、外部字体或统计脚本。</span>
+      </div>
+    </div>
+    <div class="footer-links">
+      <a href="../" data-internal-link>
+        <span data-lang-block="en">Home</span>
+        <span data-lang-block="zh">首页</span>
+      </a>
+      <a href="../privacy/" data-internal-link>
+        <span data-lang-block="en">Privacy</span>
+        <span data-lang-block="zh">隐私政策</span>
+      </a>
+      <a href="https://github.com/saykeep-app/saykeep-app.github.io/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>
+      <span class="tabular" style="display:inline-flex;align-items:center;min-height:36px;">© 2026 Saykeep</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      function applyLang(lang, updateURL) {
+        lang = (lang === "zh") ? "zh" : "en";
+        root.dataset.lang = lang;
+        root.lang = lang === "zh" ? "zh-Hans" : "en";
+        var title = lang === "zh" ? root.getAttribute("data-title-zh") : root.getAttribute("data-title-en");
+        if (title) { document.title = title; }
+        var buttons = document.querySelectorAll("[data-set-lang]");
+        for (var i = 0; i < buttons.length; i++) {
+          var active = buttons[i].getAttribute("data-set-lang") === lang;
+          buttons[i].setAttribute("aria-pressed", active ? "true" : "false");
+        }
+        var links = document.querySelectorAll("a[data-internal-link]");
+        for (var j = 0; j < links.length; j++) {
+          var raw = links[j].getAttribute("data-base-href") || links[j].getAttribute("href");
+          if (!links[j].getAttribute("data-base-href")) {
+            links[j].setAttribute("data-base-href", raw);
+          }
+          var parts = raw.split("#");
+          var base = parts[0].split("?")[0];
+          var hash = parts.length > 1 ? "#" + parts.slice(1).join("#") : "";
+          links[j].setAttribute("href", updateURL ? (base + "?lang=" + lang + hash) : (base + hash));
+        }
+        if (updateURL && window.history && window.history.replaceState) {
+          var next = window.location.pathname + "?lang=" + lang + window.location.hash;
+          window.history.replaceState(null, "", next);
+        }
+      }
+      var hasQueryLang = new URLSearchParams(window.location.search).get("lang");
+      applyLang(root.dataset.lang || "en", hasQueryLang === "zh" || hasQueryLang === "en");
+      var btns = document.querySelectorAll("[data-set-lang]");
+      for (var k = 0; k < btns.length; k++) {
+        btns[k].addEventListener("click", function () {
+          applyLang(this.getAttribute("data-set-lang"), true);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
