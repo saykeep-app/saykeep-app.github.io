@@ -475,8 +475,8 @@
       </h1>
       <div class="meta-row tabular">
         <span>
-          <span data-lang-block="en">Effective Date: December 29, 2026 (2026-12-29)</span>
-          <span data-lang-block="zh">生效日期：2026 年 12 月 29 日（2026-12-29）</span>
+          <span data-lang-block="en">Effective Date: December 31, 2026 (2026-12-31)</span>
+          <span data-lang-block="zh">生效日期：2026 年 12 月 31 日（2026-12-31）</span>
         </span>
         <span class="meta-sep" aria-hidden="true">·</span>
         <span>
@@ -533,7 +533,8 @@
       <ul class="toc-list">
         <li><a href="#not-collected"><span data-lang-block="en">1. Data Not Collected</span><span data-lang-block="zh">1. 不收集任何数据</span></a></li>
         <li><a href="#on-device"><span data-lang-block="en">2. 100% On-Device Processing</span><span data-lang-block="zh">2. 纯本机处理</span></a></li>
-        <li><a href="#icloud"><span data-lang-block="en">3. Optional Private iCloud Sync</span><span data-lang-block="zh">3. 可选个人私有 iCloud 同步</span></a></li>
+        <li><a href="#files-backup"><span data-lang-block="en">3A. Auto-Save to Files</span><span data-lang-block="zh">3A. 自动保存到文件</span></a></li>
+        <li><a href="#icloud"><span data-lang-block="en">3. Private iCloud Sync</span><span data-lang-block="zh">3. 个人私有 iCloud 同步</span></a></li>
         <li><a href="#models"><span data-lang-block="en">4. Open-Source Models &amp; Licenses</span><span data-lang-block="zh">4. 开源模型按需下载与许可</span></a></li>
         <li><a href="#iap"><span data-lang-block="en">5. In-App Purchases</span><span data-lang-block="zh">5. 应用内购买</span></a></li>
         <li><a href="#permissions"><span data-lang-block="en">6. Permissions &amp; Deletion</span><span data-lang-block="zh">6. 权限说明与数据删除</span></a></li>
@@ -574,7 +575,7 @@
         <ul>
           <li><strong>Audio Recording &amp; Recovery:</strong> Microphone audio is saved locally as M4A. During recording, rolling 20-second recovery segments are stored temporarily in <code>PendingSessions</code> (excluded from backup) and automatically deleted once finalized.</li>
           <li><strong>Real-Time &amp; Offline Transcription:</strong> Live previews use Apple&rsquo;s on-device speech frameworks (<code>SpeechAnalyzer</code> / <code>SpeechTranscriber</code> with offline <code>DictationTranscriber</code> fallback).</li>
-          <li><strong>Optional Offline AI Packs:</strong> If you choose to download them, <code>SpeakerKit CoreML</code>, <code>Qwen3-ASR</code>, <code>Qwen3-ForcedAligner</code>, and <code>Qwen3-4B / 1.7B</code> execute entirely on your iPhone with zero network calls during inference.</li>
+          <li><strong>Optional Offline AI Packs:</strong> If you choose to download them, <code>SpeakerKit CoreML</code>, <code>Qwen3-ASR</code>, <code>Qwen3-ForcedAligner</code>, and <code>Qwen3-4B-Instruct-2507</code> execute entirely on your iPhone with zero network calls during inference.</li>
           <li><strong>Local Summarization Fallback:</strong> When Apple Foundation Models or downloaded Qwen3 models are unavailable, structured summaries fall back to local <code>NaturalLanguage</code> rules on device.</li>
         </ul>
       </div>
@@ -583,31 +584,58 @@
         <ul>
           <li><strong>录音与防强杀保护：</strong>麦克风音频以 M4A 保存在本机。录制过程中每 20 秒的临时恢复片段存放于 <code>PendingSessions</code>（已排除出备份），保存完成后自动删除。</li>
           <li><strong>实时与离线转写：</strong>实时预览调用 Apple 端侧语音框架（<code>SpeechAnalyzer</code> / <code>SpeechTranscriber</code>，支持离线 <code>DictationTranscriber</code> 回退）。</li>
-          <li><strong>可选开源离线模型：</strong>如你主动下载，<code>SpeakerKit CoreML</code>、<code>Qwen3-ASR</code>、<code>Qwen3-ForcedAligner</code> 与 <code>Qwen3-4B / 1.7B</code> 全部在手机本地推理，处理期间不发起任何网络请求。</li>
+          <li><strong>可选开源离线模型：</strong>如你主动下载，<code>SpeakerKit CoreML</code>、<code>Qwen3-ASR</code>、<code>Qwen3-ForcedAligner</code> 与 <code>Qwen3-4B-Instruct-2507</code> 全部在手机本地推理，处理期间不发起任何网络请求。</li>
           <li><strong>本地摘要降级：</strong>当系统端侧模型或已下载 Qwen3 模型不可用时，自动切换为本机 <code>NaturalLanguage</code> 规则整理，不影响录音、转写与检索。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="policy-section" id="files-backup">
+      <h2>
+        <span data-lang-block="en">3A. Auto-Save to Files (iCloud Drive or Selected Folder)</span>
+        <span data-lang-block="zh">3A. 自动保存到文件（iCloud 云盘或自选外部文件夹）</span>
+      </h2>
+      <div data-lang-block="en">
+        <p>By default (and free for everyone), Saykeep saves a copy of each new recording (<code>.m4a</code>) and a readable UTF-8 text summary/transcript (<code>.txt</code>) to <strong>iCloud Drive &rarr; Saykeep</strong>, or to an external folder outside the app container that you pick in Settings.</p>
+        <ul>
+          <li>These files remain visible in the iPhone <strong>Files</strong> app and Mac <strong>Finder</strong> and are kept even if you uninstall Saykeep.</li>
+          <li>Saving to iCloud Drive uses your personal Apple iCloud storage and is governed by Apple&rsquo;s privacy policy. The developer cannot view or access those files.</li>
+          <li>Auto-Save to Files is <strong>independent</strong> of Private iCloud Sync below. Enabling both uses iCloud storage for each copy.</li>
+          <li>If iCloud Drive is disabled and no external folder is selected, recordings remain solely inside Saykeep and will be removed if you uninstall the app. Folders inside Saykeep&rsquo;s own app container (including <em>On My iPhone &rarr; Saykeep</em>) are rejected because iOS deletes them on uninstall.</li>
+          <li>Turning Auto-Save off or deleting a note in Saykeep does <strong>not</strong> delete files already saved to iCloud Drive or your selected folder. Older recordings are not uploaded automatically; use <em>Save All Existing Recordings</em> manually if desired.</li>
+        </ul>
+      </div>
+      <div data-lang-block="zh">
+        <p>默认情况下（免费与 Pro 用户均可用），Saykeep 会为每条新录音保存原始 <code>.m4a</code> 与可读 UTF-8 <code>.txt</code>（含标题、时长、逐字稿、摘要与待办清单）至 <strong>iCloud 云盘 &rarr; Saykeep</strong>，或你在设置中自选的 App 容器外文件夹。</p>
+        <ul>
+          <li>这些文件可在 iPhone「文件」与 Mac「访达」直接查看，卸载 Saykeep 后仍会保留。</li>
+          <li>保存到 iCloud 云盘会占用你的个人 Apple iCloud 空间，受 Apple 隐私政策约束，开发者无法读取。</li>
+          <li>「自动保存到文件」与下方的「个人私有 iCloud 同步」<strong>相互独立</strong>；两者同时开启时，录音会各占一份 iCloud 空间。</li>
+          <li>若未启用 iCloud 云盘且未选择外部安全文件夹，录音仅保存在 App 内，卸载 App 会丢失。Saykeep 自身容器内的目录（含「我的 iPhone &rarr; Saykeep」）会被系统拒绝选择，因为卸载 App 时会被一并清除。</li>
+          <li>关闭开关或在 App 内删除笔记均<strong>不会</strong>删除已保存的文件；老录音不会自动批量上传，可在设置中手动点击「保存全部已有录音」。</li>
         </ul>
       </div>
     </section>
 
     <section class="policy-section" id="icloud">
       <h2>
-        <span data-lang-block="en">3. Optional Private iCloud Sync</span>
-        <span data-lang-block="zh">3. 可选个人私有 iCloud 同步</span>
+        <span data-lang-block="en">3. Private iCloud Sync</span>
+        <span data-lang-block="zh">3. 个人私有 iCloud 同步</span>
       </h2>
       <div data-lang-block="en">
-        <p>When enabled, Saykeep syncs your notes exclusively through your personal Apple iCloud private database (<code class="code-wrap">CKContainer.default().privateCloudDatabase</code>). Public or shared CloudKit databases are never used.</p>
+        <p>On by default and toggleable anytime in Settings, Saykeep syncs your notes exclusively through your personal Apple iCloud private database (<code class="code-wrap">CKContainer.default().privateCloudDatabase</code>). Public or shared CloudKit databases are never used.</p>
         <ul>
           <li>Data synced to your private iCloud container is governed by Apple&rsquo;s privacy policy and protected by your Apple Account. The developer cannot view or decrypt your content.</li>
-          <li>You can turn off <strong>Private iCloud Sync</strong> altogether, or turn off <strong>Sync Original Audio (M4A)</strong> in <em>Settings &rarr; Private iCloud Sync</em> to sync only text, speaker labels, and summaries.</li>
+          <li>You can turn off <strong>Private iCloud Sync</strong> altogether, or turn off <strong>Sync Original Audio (M4A)</strong> in <em>Settings &rarr; iCloud Sync</em> to sync only text, speaker labels, and summaries.</li>
           <li>You can tap <strong>Remove Synced Audio from iCloud</strong> anytime while keeping your local audio files intact on your device.</li>
         </ul>
       </div>
       <div data-lang-block="zh">
-        <p>开启同步后，Saykeep 仅使用你个人的 Apple iCloud 私有数据库（<code class="code-wrap">CKContainer.default().privateCloudDatabase</code>），绝不使用公共数据库或共享数据库。</p>
+        <p>默认开启并可随时在设置中关闭。开启同步后，Saykeep 仅使用你个人的 Apple iCloud 私有数据库（<code class="code-wrap">CKContainer.default().privateCloudDatabase</code>），绝不使用公共数据库或共享数据库。</p>
         <ul>
           <li>同步至个人私有 iCloud 的数据受 Apple 隐私政策约束，由你的 Apple 账户保护，开发者无法读取或访问任何内容。</li>
-          <li>你可以在<em>设置 &rarr; 个人私有 iCloud 同步</em>中随时关闭同步总开关，或关闭<strong>同步原始音频（M4A）</strong>仅同步文字、说话人标签与摘要。</li>
-          <li>你也可以随时点击<strong>从 iCloud 移除已同步音频</strong>，本机录音文件将完整保留不受影响。</li>
+          <li>你可以在<em>设置 &rarr; iCloud 同步</em>中随时关闭<strong>个人私有 iCloud 同步</strong>，或关闭<strong>同时同步原声录音 (M4A)</strong>仅同步文字、说话人标签与摘要。</li>
+          <li>你也可以随时点击<strong>清除 iCloud 中的已同步原声</strong>，本机录音文件将完整保留不受影响。</li>
         </ul>
       </div>
     </section>
@@ -618,7 +646,7 @@
         <span data-lang-block="zh">4. 可选免登录开源模型下载与许可致谢</span>
       </h2>
       <div data-lang-block="en">
-        <p>Saykeep ships with zero bundled AI weights. If you actively tap Download in <em>Settings &rarr; Offline Models &amp; Speakers</em>, the app retrieves pinned, non-gated public open-source model versions over HTTPS using an ephemeral, cookie-free session:</p>
+        <p>Saykeep ships with zero bundled AI weights. If you actively tap Download in <em>Settings &rarr; Offline Models</em>, the app retrieves pinned, non-gated public open-source model versions over HTTPS using a cookie-free, cache-free session (Wi-Fi only by default; cellular downloads require explicit confirmation):</p>
         <ul>
           <li>No account login, API token, recording content, transcript text, or telemetry is sent.</li>
           <li>Every downloaded file is verified by exact byte size and <strong>SHA-256</strong> digest, then saved locally with <code>isExcludedFromBackup = true</code> so model packs never consume your iCloud Backup quota.</li>
@@ -626,7 +654,7 @@
         </ul>
       </div>
       <div data-lang-block="zh">
-        <p>Saykeep 安装包内不预置任何大模型权重。仅当你主动在<em>设置 &rarr; 离线模型与说话人</em>中点击下载时，应用才会通过临时、无 Cookie 的 HTTPS 会话获取固定版本的公开免登录开源权重：</p>
+        <p>Saykeep 安装包内不预置任何大模型权重。仅当你主动在<em>设置 &rarr; 离线模型</em>中点击下载时，应用才会通过无 Cookie、无缓存的 HTTPS 会话获取固定版本的公开免登录开源权重（默认仅在 Wi-Fi 下下载，使用蜂窝流量需用户弹窗确认）：</p>
         <ul>
           <li>下载过程零账号令牌、零登录要求、零录音或转写文本上传、零统计遥测。</li>
           <li>每个分片文件均按精确字节数与 <strong>SHA-256</strong> 摘要校验，保存时标记 <code>isExcludedFromBackup = true</code>，不会占用你的 iCloud 备份空间。</li>
@@ -698,7 +726,7 @@
         </li>
         <li class="license-item">
           <div class="license-head">
-            <span class="license-name">Qwen3-ASR, Qwen3-ForcedAligner, Qwen3-4B-Instruct-2507 &amp; Qwen3-1.7B</span>
+            <span class="license-name">Qwen3-ASR, Qwen3-ForcedAligner &amp; Qwen3-4B-Instruct-2507</span>
             <span class="license-badge">Apache-2.0</span>
           </div>
           <p class="license-note">
@@ -742,18 +770,18 @@
         <ul>
           <li><strong>Microphone:</strong> Used to record voice notes for on-device transcription. Recordings stay on your device and optionally sync via your private iCloud.</li>
           <li><strong>Speech Recognition:</strong> Used to access Apple&rsquo;s on-device speech recognition to convert recordings into searchable text without an internet connection.</li>
-          <li><strong>Deleting Notes:</strong> Delete any note inside the app to remove its audio, transcript, and synced private iCloud entry.</li>
-          <li><strong>Deleting Models:</strong> Open <em>Settings &rarr; Offline Models &amp; Speakers</em> and tap <strong>Delete Model</strong> to reclaim storage immediately. Existing transcripts and speaker labels stay intact.</li>
-          <li><strong>Full Removal:</strong> Remove synced iCloud data via iOS iCloud Settings, and uninstall Saykeep to delete all remaining local files.</li>
+          <li><strong>Deleting Notes:</strong> Delete any note inside the app to remove its local audio, transcript, and synced private iCloud entry. Copies saved via Auto-Save to Files (iCloud Drive or your selected folder) are kept unless you delete them in Files or Finder.</li>
+          <li><strong>Deleting Models:</strong> Open <em>Settings &rarr; Offline Models</em> and tap <strong>Delete Model</strong> to reclaim storage immediately. Existing transcripts and speaker labels stay intact.</li>
+          <li><strong>Full Removal:</strong> Remove synced iCloud data via iOS iCloud Settings, and uninstall Saykeep to delete all remaining local files. Files already saved via Auto-Save to Files (in iCloud Drive or your selected external folder) remain until you delete them manually in Files or Finder.</li>
         </ul>
       </div>
       <div data-lang-block="zh">
         <ul>
           <li><strong>麦克风权限：</strong>用于录制语音速记并进行端侧本地转写；录音保存在本机，并可按设置同步至你的个人私有 iCloud，绝不上传至第三方服务器。</li>
           <li><strong>语音识别权限：</strong>用于调用系统端侧语音识别能力，将你的录音在本地离线转写为可检索文字。</li>
-          <li><strong>删除单条笔记：</strong>在应用内删除笔记即可移除对应本机音频、逐字稿及私有 iCloud 同步记录。</li>
-          <li><strong>清理离线模型：</strong>在<em>设置 &rarr; 离线模型与说话人</em>中点击<strong>删除模型</strong>即可立即释放存储空间；已有转写文字与说话人标签完整保留。</li>
-          <li><strong>彻底清除：</strong>可在 iOS 设置的 iCloud 管理中删除同步数据，卸载 Saykeep 即可清除全部本机残留文件。</li>
+          <li><strong>删除单条笔记：</strong>在应用内删除笔记即可移除对应本机音频、逐字稿及私有 iCloud 同步记录；已通过「自动保存到文件」存入 iCloud 云盘或外部文件夹的副本会保留，需在「文件」或「访达」中手动清理。</li>
+          <li><strong>清理离线模型：</strong>在<em>设置 &rarr; 离线模型</em>中点击<strong>删除模型</strong>即可立即释放存储空间；已有转写文字与说话人标签完整保留。</li>
+          <li><strong>彻底清除：</strong>可在 iOS 设置的 iCloud 管理中删除同步数据，卸载 Saykeep 即可清除全部本机残留文件。已通过「自动保存到文件」存入 iCloud 云盘或外部文件夹的副本会在卸载后保留，需在「文件」或「访达」中手动删除。</li>
         </ul>
       </div>
     </section>
@@ -764,11 +792,11 @@
         <span data-lang-block="zh">7. 政策更新与联系反馈</span>
       </h2>
       <div data-lang-block="en">
-        <p>If Saykeep&rsquo;s privacy practices ever change, this page and its effective date (<span class="tabular">2026-12-29</span>) will be updated before release.</p>
+        <p>If Saykeep&rsquo;s privacy practices ever change, this page and its effective date (<span class="tabular">2026-12-31</span>) will be updated before release.</p>
         <p>For privacy questions or feedback, please open an issue on GitHub: <a href="https://github.com/saykeep-app/saykeep-app.github.io/issues" target="_blank" rel="noopener noreferrer">https://github.com/saykeep-app/saykeep-app.github.io/issues</a></p>
       </div>
       <div data-lang-block="zh">
-        <p>若 Saykeep 的隐私处理方式发生变更，我们将于版本发布前更新本页内容及生效日期（<span class="tabular">2026-12-29</span>）。</p>
+        <p>若 Saykeep 的隐私处理方式发生变更，我们将于版本发布前更新本页内容及生效日期（<span class="tabular">2026-12-31</span>）。</p>
         <p>如有隐私相关疑问或反馈，请通过公开的 GitHub Issues 联系：<a href="https://github.com/saykeep-app/saykeep-app.github.io/issues" target="_blank" rel="noopener noreferrer">https://github.com/saykeep-app/saykeep-app.github.io/issues</a></p>
       </div>
       <div class="callout-warn" role="note">

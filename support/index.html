@@ -471,8 +471,8 @@
         </p>
         <ul>
           <li>
-            <span data-lang-block="en">Helpful details to include: <strong>iOS version</strong>, <strong>Saykeep version</strong> (from <em>Settings &rarr; Version</em>), <strong>iPhone model</strong>, and clear steps to reproduce.</span>
-            <span data-lang-block="zh">建议附带的信息：<strong>iOS 版本号</strong>、<strong>Saykeep 版本号</strong>（见<em>设置 &rarr; 版本</em>）、<strong>iPhone 机型</strong>与清晰的复现步骤。</span>
+            <span data-lang-block="en">Helpful details to include: <strong>iOS version</strong>, <strong>Saykeep version</strong> (from <em>Settings &rarr; About &rarr; Version</em>), <strong>iPhone model</strong>, and clear steps to reproduce.</span>
+            <span data-lang-block="zh">建议附带的信息：<strong>iOS 版本号</strong>、<strong>Saykeep 版本号</strong>（见<em>设置 &rarr; 关于 &rarr; 版本</em>）、<strong>iPhone 机型</strong>与清晰的复现步骤。</span>
           </li>
         </ul>
       </div>
@@ -492,21 +492,23 @@
           </summary>
           <div class="faq-body">
             <div data-lang-block="en">
-              <p>Saykeep includes zero bundled AI weights so the app stays lightweight. In <em>Settings &rarr; Offline Models &amp; Speakers</em>, your iPhone automatically recommends the best tier based on device memory:</p>
+              <p>Saykeep includes zero bundled AI weights so the app stays lightweight. In <em>Settings &rarr; Offline Models</em>, your iPhone automatically recommends the best tier based on device memory:</p>
               <ul>
                 <li><strong>Flagship Tier (8 GB+ RAM):</strong> <code>SpeakerKit CoreML</code> (<span class="tabular">11.2 MB</span>), <code>Qwen3-ASR-1.7B</code> (4-bit, ~<span class="tabular">1.61 GB</span>), <code>Qwen3-ForcedAligner-0.6B</code> (4-bit, ~<span class="tabular">976 MB</span>), and <code>Qwen3-4B-Instruct-2507</code> (4-bit, ~<span class="tabular">2.28 GB</span>).</li>
-                <li><strong>Balanced Tier (6 GB RAM):</strong> <code>SpeakerKit CoreML</code> (<span class="tabular">11.2 MB</span>), <code>Qwen3-ASR-0.6B</code> (8-bit, ~<span class="tabular">1.01 GB</span>), <code>Qwen3-ForcedAligner-0.6B</code> (4-bit, ~<span class="tabular">976 MB</span>), and <code>Qwen3-1.7B</code> (4-bit, ~<span class="tabular">984 MB</span>).</li>
+                <li><strong>Balanced Tier (6 GB RAM):</strong> <code>SpeakerKit CoreML</code> (<span class="tabular">11.2 MB</span>), <code>Qwen3-ASR-0.6B</code> (8-bit, ~<span class="tabular">1.01 GB</span>), and <code>Qwen3-ForcedAligner-0.6B</code> (4-bit, ~<span class="tabular">976 MB</span>), paired with Apple built-in or local rule summaries.</li>
                 <li><strong>Apple Built-In Fallback (zero downloads):</strong> Works out of the box with Apple&rsquo;s built-in on-device speech recognition and local summaries without downloading any extra model packs.</li>
               </ul>
+              <p>Model downloads use Wi-Fi by default and support resumable background/lock-screen continuation. On cellular networks, Saykeep asks for confirmation before using cellular data; switching from Wi-Fi to cellular mid-download pauses automatically while keeping downloaded progress.</p>
               <p>Every downloaded file is verified by exact byte size and SHA-256 checksum and marked <code>isExcludedFromBackup = true</code> so it never uses iCloud Backup storage. Tap <strong>Delete Model</strong> on any pack anytime to free space — your existing transcripts and speaker labels stay completely intact.</p>
             </div>
             <div data-lang-block="zh">
-              <p>Saykeep 安装包不内嵌任何大模型权重。打开<em>设置 &rarr; 离线模型与说话人</em>后，应用会根据你的 iPhone 内存自动推荐合适档位：</p>
+              <p>Saykeep 安装包不内嵌任何大模型权重。打开<em>设置 &rarr; 离线模型</em>后，应用会根据你的 iPhone 内存自动推荐合适档位：</p>
               <ul>
                 <li><strong>旗舰档（8 GB 及以上内存）：</strong><code>SpeakerKit CoreML</code>（<span class="tabular">11.2 MB</span>）、<code>Qwen3-ASR-1.7B</code>（4-bit，约 <span class="tabular">1.61 GB</span>）、<code>Qwen3-ForcedAligner-0.6B</code>（4-bit，约 <span class="tabular">976 MB</span>）与 <code>Qwen3-4B-Instruct-2507</code>（4-bit，约 <span class="tabular">2.28 GB</span>）。</li>
-                <li><strong>均衡档（6 GB 内存）：</strong><code>SpeakerKit CoreML</code>（<span class="tabular">11.2 MB</span>）、<code>Qwen3-ASR-0.6B</code>（8-bit，约 <span class="tabular">1.01 GB</span>）、<code>Qwen3-ForcedAligner-0.6B</code>（4-bit，约 <span class="tabular">976 MB</span>）与 <code>Qwen3-1.7B</code>（4-bit，约 <span class="tabular">984 MB</span>）。</li>
+                <li><strong>均衡档（6 GB 内存）：</strong><code>SpeakerKit CoreML</code>（<span class="tabular">11.2 MB</span>）、<code>Qwen3-ASR-0.6B</code>（8-bit，约 <span class="tabular">1.01 GB</span>）与 <code>Qwen3-ForcedAligner-0.6B</code>（4-bit，约 <span class="tabular">976 MB</span>），并搭配系统端侧或本地规则摘要。</li>
                 <li><strong>Apple 内置零下载兜底：</strong>不下载任何额外模型包也可直接使用系统端侧语音识别与本地摘要整理。</li>
               </ul>
+              <p>模型下载默认仅在 Wi-Fi 下进行并支持锁屏与后台断点续传；仅蜂窝网络下会弹窗确认后才使用流量，若下载途中从 Wi-Fi 切换至蜂窝网络将自动暂停并保留已下载进度。</p>
               <p>每个模型文件均经过字节数与 SHA-256 校验，并设置 <code>isExcludedFromBackup = true</code>，不会占用你的 iCloud 备份空间。点击任意模型包的<strong>删除模型</strong>即可立即释放存储，已有逐字稿与说话人标签完好无损，随时可重新下载。</p>
             </div>
           </div>
@@ -519,11 +521,11 @@
           </summary>
           <div class="faq-body">
             <div data-lang-block="en">
-              <p>Download <strong>SpeakerKit CoreML</strong> (<span class="tabular">11.2 MB</span>) from <em>Settings &rarr; Offline Models &amp; Speakers</em>. Open any voice note with audio and tap <strong>Identify Speakers</strong> to separate voices locally on your iPhone.</p>
+              <p>Download <strong>SpeakerKit CoreML</strong> (<span class="tabular">11.2 MB</span>) from <em>Settings &rarr; Offline Models</em>. Open any voice note with audio and tap <strong>Identify Speakers</strong> to separate voices locally on your iPhone.</p>
               <p>Tap any speaker badge pill in the transcript to assign a custom nickname (or reset it to the default label). Updated names automatically appear throughout the note and in exported Markdown and Plain Text files.</p>
             </div>
             <div data-lang-block="zh">
-              <p>在<em>设置 &rarr; 离线模型与说话人</em>下载 <strong>SpeakerKit CoreML</strong>（<span class="tabular">11.2 MB</span>）后，打开任意含原声的笔记并点击<strong>识别说话人</strong>，即可在本机离线完成多说话人分段。</p>
+              <p>在<em>设置 &rarr; 离线模型</em>下载 <strong>SpeakerKit CoreML</strong>（<span class="tabular">11.2 MB</span>）后，打开任意含原声的笔记并点击<strong>识别说话人</strong>，即可在本机离线完成多说话人分段。</p>
               <p>点击逐字稿中的任意说话人标签即可输入自定义昵称（或一键恢复默认编号）。修改后的昵称会同步显示在笔记详情及导出的 Markdown / 纯文本中。</p>
             </div>
           </div>
@@ -556,17 +558,34 @@
 
         <details class="faq-item">
           <summary>
+            <span data-lang-block="en">How does Auto-Save to Files work? Are recordings kept if I uninstall Saykeep?</span>
+            <span data-lang-block="zh">「自动保存到文件」怎么工作？卸载 App 后录音还会保留吗？</span>
+          </summary>
+          <div class="faq-body">
+            <div data-lang-block="en">
+              <p>Yes, when enabled and pointed at <strong>iCloud Drive (Saykeep folder)</strong> (default, free for everyone) or a folder outside Saykeep picked via <strong>Choose Folder&hellip;</strong>. Each new recording saves both its original <code>.m4a</code> audio and a readable UTF-8 <code>.txt</code> copy (metadata, transcript, summary, and action items). Older recordings are not uploaded in bulk automatically &mdash; tap <strong>Save All Existing Recordings</strong> in <em>Settings &rarr; Auto-Save to Files</em> when ready.</p>
+              <p>Auto-Save to Files is separate from Private iCloud Sync (which syncs inside the app across devices). Enabling both uses iCloud storage for each copy. Turning Auto-Save off or deleting a note in Saykeep keeps already-saved files intact (confirmed in the delete dialog). Folders inside Saykeep&rsquo;s own app container (including <em>On My iPhone &rarr; Saykeep</em>) are rejected because iOS deletes them when you uninstall Saykeep. If iCloud Drive is unavailable and no external folder is selected, uninstalling removes app-internal recordings.</p>
+            </div>
+            <div data-lang-block="zh">
+              <p>会的。默认情况下（免费与 Pro 均可用），新录音会把原始 <code>.m4a</code> 与可读 UTF-8 <code>.txt</code>（含录制信息、逐字稿、摘要与待办）自动存入 <strong>iCloud 云盘（Saykeep 文件夹）</strong>，或你在<em>设置 &rarr; 自动保存到文件</em>中通过<strong>选择文件夹…</strong>选定的 App 容器外目录。存量老录音不会自动批量上传，需要时可手动点击<strong>保存全部已有录音</strong>。</p>
+              <p>「自动保存到文件」与「个人私有 iCloud 同步」完全独立；两者同时开启时，录音会各占一份 iCloud 空间。关闭开关或在 App 内删除笔记都会保留已存文件（删除确认弹窗会明示）。Saykeep 自身容器内的目录（含「我的 iPhone &rarr; Saykeep」）会被系统拒绝选择，因为卸载 App 时会被一并清除；若未启用 iCloud 云盘且未选外部文件夹，卸载 App 会丢失 App 内录音。</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
             <span data-lang-block="en">How does private iCloud sync work, and how do I stop syncing audio?</span>
             <span data-lang-block="zh">个人私有 iCloud 同步怎么工作？能否关闭原声同步？</span>
           </summary>
           <div class="faq-body">
             <div data-lang-block="en">
-              <p>When enabled, Saykeep syncs exclusively to your personal private iCloud database (<code>privateCloudDatabase</code>). Neither the developer nor any third party can read your synced notes.</p>
-              <p>To save iCloud storage, open <em>Settings &rarr; Private iCloud Sync</em> and turn off <strong>Sync Original Audio (M4A)</strong> so only transcripts, speaker labels, and summaries sync. You can also tap <strong>Remove Synced Audio from iCloud</strong> — your local recordings remain safe on device. Restart Saykeep after changing the main sync toggle to apply it.</p>
+              <p>On by default and independent of Auto-Save to Files (enabling both uses iCloud storage for each copy). Saykeep syncs exclusively to your personal private iCloud database (<code>privateCloudDatabase</code>). Neither the developer nor any third party can read your synced notes, and <em>Settings &rarr; iCloud Sync</em> displays truthful live sync status and error details if syncing fails.</p>
+              <p>To save iCloud storage, open <em>Settings &rarr; iCloud Sync</em> and turn off <strong>Sync Original Audio (M4A)</strong> so only transcripts, speaker labels, and summaries sync. You can also tap <strong>Remove Synced Audio from iCloud</strong> — your local recordings remain safe on device. Restart Saykeep after changing the main sync toggle to apply it.</p>
             </div>
             <div data-lang-block="zh">
-              <p>开启后，Saykeep 仅向你个人的私有 iCloud 数据库（<code>privateCloudDatabase</code>）同步笔记，开发者与任何第三方均无法读取。</p>
-              <p>如需节省 iCloud 空间，可在<em>设置 &rarr; 个人私有 iCloud 同步</em>中关闭<strong>同步原始音频（M4A）</strong>，仅同步文字、说话人标签与摘要；也可点击<strong>从 iCloud 移除已同步音频</strong>（本机原声文件不受影响）。切换主同步开关后重启一次 Saykeep 即可生效。</p>
+              <p>默认开启，且与「自动保存到文件」完全独立（两者同时开启时录音会各占一份 iCloud 空间）。Saykeep 仅向你个人的私有 iCloud 数据库（<code>privateCloudDatabase</code>）同步笔记，开发者与任何第三方均无法读取；<em>设置 &rarr; iCloud 同步</em>会如实展示当前同步状态与错误原因。</p>
+              <p>如需节省 iCloud 空间，可在<em>设置 &rarr; iCloud 同步</em>中关闭<strong>同时同步原声录音 (M4A)</strong>，仅同步文字、说话人标签与摘要；也可点击<strong>清除 iCloud 中的已同步原声</strong>（本机原声文件不受影响）。切换主同步开关后重启一次 Saykeep 即可生效。</p>
             </div>
           </div>
         </details>
